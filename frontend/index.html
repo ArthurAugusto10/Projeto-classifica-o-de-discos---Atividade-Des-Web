@@ -1,0 +1,71 @@
+<!DOCTYPE html>
+<html lang="pt-br">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Cadastro de Discos</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+  <h1>Gerenciador de Coleção (Vinil & CD)</h1>
+
+  <div class="container">
+    <form id="disk-form">
+      <h2>Cadastrar / Editar Disco</h2>
+      <input type="hidden" id="disk-id">
+
+      <div class="form-group">
+        <label for="title">Título:</label>
+        <input type="text" id="title" required>
+      </div>
+      <div class="form-group">
+        <label for="artist">Artista:</label>
+        <input type="text" id="artist" required>
+      </div>
+      <div class="form-group">
+        <label for="year">Ano:</label>
+        <input type="number" id="year" required>
+      </div>
+      <div class="form-group">
+        <label for="genre">Gênero:</label>
+        <input type="text" id="genre" required>
+      </div>
+      <div class="form-group">
+        <label for="format">Formato:</label>
+        <select id="format" required>
+          <option value="Vinil">Vinil</option>
+          <option value="CD">CD</option>
+        </select>
+      </div>
+      <div class="form-group">
+        <label for="price">Preço (R$):</label>
+        <input type="number" id="price" step="0.01" required>
+      </div>
+
+      <button type="submit" id="submit-button">Salvar</button>
+      <button type="button" id="cancel-button" style="display: none;">Cancelar Edição</button>
+    </form>
+
+    <div class="list-container">
+      <h2>Discos Cadastrados</h2>
+      <table id="disk-table">
+        <thead>
+          <tr>
+            <th>Título</th>
+            <th>Artista</th>
+            <th>Ano</th>
+            <th>Formato</th>
+            <th>Preço</th>
+            <th>Ações</th>
+          </tr>
+        </thead>
+        <tbody id="disk-list">
+          </tbody>
+      </table>
+    </div>
+  </div>
+
+  <script src="app.js"></script>
+</body>
+</html>

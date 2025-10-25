@@ -1,0 +1,202 @@
+/* Importa uma fonte "tech" do Google Fonts */
+@import url('https://fonts.googleapis.com/css2?family=Share+Tech+Mono&display=swap');
+
+/* ---- Variáveis de Cor Cyberpunk ---- */
+:root {
+  --color-preto: #0d0208;
+  --color-fundo-secundario: #1a1a2e; /* Azul-escuro/roxo */
+  --color-neon-ciano: #00f0ff;      /* Ciano brilhante */
+  --color-neon-magenta: #ff00ff;   /* Magenta/Pink brilhante */
+  --color-neon-amarelo: #f0ff00;    /* Amarelo-limão */
+  --color-texto-principal: #e0e0e0;
+  --color-texto-label: #a0a0a0;
+  --color-erro: #e63946;
+}
+
+/* ---- Estilos Globais ---- */
+* {
+  box-sizing: border-box;
+}
+
+body {
+  font-family: 'Share Tech Mono', monospace; /* Fonte monoespaçada */
+  background-color: var(--color-preto);
+  color: var(--color-texto-principal);
+  margin: 0;
+  padding: 20px;
+  /* Imagem de fundo opcional (descomente para usar) */
+  
+  background-image: url('cyberpunk-night-city-eb5z7c9pbcpo3g9d.jpg');
+  background-size: cover;
+  background-attachment: fixed;
+  
+}
+
+h1, h2 {
+  text-align: center;
+  color: var(--color-neon-ciano);
+  text-transform: uppercase;
+  letter-spacing: 2px;
+  /* Efeito de brilho (glow) */
+  text-shadow: 
+    0 0 5px var(--color-neon-ciano),
+    0 0 10px var(--color-neon-ciano),
+    0 0 20px var(--color-neon-ciano);
+}
+
+h2 {
+  color: var(--color-neon-magenta);
+  text-shadow: 
+    0 0 5px var(--color-neon-magenta),
+    0 0 10px var(--color-neon-magenta);
+  border-bottom: 2px solid var(--color-neon-magenta);
+  padding-bottom: 10px;
+}
+
+.container {
+  display: flex;
+  gap: 30px;
+  max-width: 1200px;
+  margin: 20px auto;
+  /* Adiciona um efeito de fundo nos containers */
+  background: rgba(26, 26, 46, 0.8); /* var(--color-fundo-secundario) com transparência */
+  border: 1px solid var(--color-neon-ciano);
+  padding: 20px;
+  border-radius: 0; /* Bordas retas */
+  box-shadow: 0 0 15px var(--color-neon-ciano) inset;
+}
+
+/* ---- Formulário ---- */
+#disk-form {
+  flex: 1;
+  align-self: flex-start;
+  /* Remove o fundo padrão que demos no CSS antigo */
+  background: none;
+  padding: 0;
+  box-shadow: none;
+  border-radius: 0;
+}
+
+.form-group {
+  margin-bottom: 15px;
+}
+
+.form-group label {
+  display: block;
+  margin-bottom: 5px;
+  font-weight: bold;
+  color: var(--color-texto-label);
+  text-transform: uppercase;
+}
+
+.form-group input,
+.form-group select {
+  width: 100%;
+  padding: 10px;
+  border: 1px solid var(--color-neon-ciano);
+  border-radius: 0; /* Bordas retas */
+  background-color: #111;
+  color: var(--color-texto-principal);
+  font-family: inherit; /* Herda a fonte monoespaçada */
+}
+
+/* Foco nos inputs */
+.form-group input:focus,
+.form-group select:focus {
+  outline: none;
+  background-color: var(--color-preto);
+  border-color: var(--color-neon-magenta);
+  box-shadow: 0 0 10px var(--color-neon-magenta);
+}
+
+/* ---- Botões ---- */
+button {
+  background-color: transparent;
+  color: var(--color-neon-ciano);
+  padding: 10px 15px;
+  border: 2px solid var(--color-neon-ciano);
+  border-radius: 0;
+  cursor: pointer;
+  font-size: 16px;
+  font-family: inherit;
+  text-transform: uppercase;
+  margin-right: 10px;
+  transition: all 0.3s ease;
+  /* Efeito de brilho no botão */
+  box-shadow: 0 0 5px var(--color-neon-ciano), 0 0 10px var(--color-neon-ciano) inset;
+}
+
+button:hover {
+  background-color: var(--color-neon-ciano);
+  color: var(--color-preto);
+  box-shadow: 0 0 10px var(--color-neon-ciano), 0 0 20px var(--color-neon-ciano);
+}
+
+#cancel-button {
+  color: var(--color-neon-amarelo);
+  border-color: var(--color-neon-amarelo);
+  box-shadow: 0 0 5px var(--color-neon-amarelo), 0 0 10px var(--color-neon-amarelo) inset;
+}
+#cancel-button:hover {
+  background-color: var(--color-neon-amarelo);
+  color: var(--color-preto);
+  box-shadow: 0 0 10px var(--color-neon-amarelo), 0 0 20px var(--color-neon-amarelo);
+}
+
+/* ---- Tabela ---- */
+.list-container {
+  flex: 2;
+}
+
+#disk-table {
+  width: 100%;
+  border-collapse: collapse;
+  background: none;
+  box-shadow: none;
+}
+
+#disk-table th,
+#disk-table td {
+  border: 1px solid var(--color-neon-magenta);
+  padding: 12px;
+  text-align: left;
+}
+
+#disk-table th {
+  background-color: var(--color-neon-magenta);
+  color: var(--color-preto);
+  text-transform: uppercase;
+  text-shadow: none;
+}
+
+/* Efeito "scanline" ou "zebra" sutil */
+#disk-table tr:nth-child(even) {
+  background-color: rgba(255, 0, 255, 0.05); /* Fundo magenta bem sutil */
+}
+
+/* ---- Botões de Ação na Tabela ---- */
+.action-btn {
+  padding: 5px 8px;
+  font-size: 12px;
+  margin-right: 5px;
+}
+
+.edit-btn {
+  color: var(--color-neon-amarelo);
+  border-color: var(--color-neon-amarelo);
+  box-shadow: 0 0 5px var(--color-neon-amarelo), 0 0 10px var(--color-neon-amarelo) inset;
+}
+.edit-btn:hover {
+  background-color: var(--color-neon-amarelo);
+  color: var(--color-preto);
+}
+
+.delete-btn {
+  color: var(--color-erro);
+  border-color: var(--color-erro);
+  box-shadow: 0 0 5px var(--color-erro), 0 0 10px var(--color-erro) inset;
+}
+.delete-btn:hover {
+  background-color: var(--color-erro);
+  color: var(--color-texto-principal);
+}
